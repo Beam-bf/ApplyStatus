@@ -2,6 +2,8 @@
 
 A job application tracker built with React, TypeScript, Vite and CSS. Add a company and role, change an application's status, and see how many interviews, offers and pending responses you have.
 
+![ApplyFlow dashboard with sample applications and status controls](docs/dashboard.jpg)
+
 ## Try the dashboard
 
 1. Start with the three sample applications. Each has a different status.
