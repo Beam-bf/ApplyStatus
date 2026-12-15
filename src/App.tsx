@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./App.css";
 
@@ -38,6 +37,9 @@ function App() {
   const [applications, setApplications] =
     useState<Application[]>(initialApplications);
 
+  const [month] = useState(() =>
+    new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
+  );
   const total = applications.length;
   const interviews = applications.filter(
     (app) => app.status === "Interview"
@@ -48,17 +50,12 @@ function App() {
   const pending = applications.filter(
     (app) => app.status === "Applied"
   ).length;
+
   const deleteApplication = (id: number) => {
-  const confirmed = window.confirm(
-    "Are you sure you want to delete this application?"
-  );
-
-  if (!confirmed) return;
-
-  setApplications((previous) =>
-    previous.filter((app) => app.id !== id)
-  );
-};
+    if (window.confirm("Delete this application?")) {
+      setApplications((previous) => previous.filter((app) => app.id !== id));
+    }
+  };
 
   return (
     <div className="app">
@@ -85,7 +82,7 @@ function App() {
       <main className="main-content" id="dashboard">
         <header className="topbar">
           <span>My Workspace / Dashboard</span>
-          <span className="today">October 2026</span>
+          <span className="today">{month}</span>
         </header>
 
         <section className="welcome">
@@ -157,6 +154,7 @@ function App() {
                     <td>
                       <select
                         className={`status status-${app.status.toLowerCase()}`}
+                        aria-label={`Status for ${app.role} at ${app.company}`}
                         value={app.status}
                         onChange={(event) =>
                           setApplications((previous) =>
@@ -176,6 +174,14 @@ function App() {
                         <option>Rejected</option>
                         <option>Offer</option>
                       </select>
+                      <button
+                        type="button"
+                        aria-label={`Delete ${app.role} at ${app.company}`}
+                        onClick={() => deleteApplication(app.id)}
+                        style={{ marginLeft: 12, cursor: "pointer" }}
+                      >
+                        Delete
+                      </button>
                     </td>
                   </tr>
                 ))}
