@@ -1,59 +1,31 @@
-<<<<<<< HEAD
-# React + TypeScript + Vite
+# ApplyFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A job application tracker built with React, TypeScript, Vite and CSS. Add a company and role, change an application's status, and see how many interviews, offers and pending responses you have.
 
-Currently, two official plugins are available:
+## Try the dashboard
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Start with the three sample applications. Each has a different status.
+2. Select **Add application** and enter a company and job title. The new entry starts as **Applied**.
+3. Switch the entry to **Interview**. The interview count increases and the awaiting-response count decreases.
+4. Select **Delete** to remove an entry after confirmation.
 
-## React Compiler
+This demo keeps changes in React state. Refreshing the page restores the sample data.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the Oxlint configuration
+With Node.js 24 and npm installed, run the following from the repository root.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-=======
+Open the local URL printed by Vite. The dashboard and status transitions are in [src/App.tsx](src/App.tsx).
 
-ApplyStatus is a web application designed to help job seekers organize their job applications, track interview progress, and manage important deadlines in one place.
+## Check the project
 
-Features
-
-Track job applications and their statuses
-
-Organize applications by company and job role
-
-Record interview dates and follow-up deadlines
-
-Search and filter applications
-
-View application statistics through a dashboard
-
-Tech Stack
-
-React
-
-TypeScript
-
-Tailwind CSS
-
-Supabase
->>>>>>> 2df1dabf700f731af3421819b14d169937a02885
+```sh
+npm run lint -- src --deny-warnings
+npm run build
+npm run preview
+```
