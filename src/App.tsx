@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 import "./App.css";
 
 type Application = {
@@ -51,11 +51,17 @@ function App() {
     (app) => app.status === "Applied"
   ).length;
 
-  const deleteApplication = (id: number) => {
+  const updateStatus = useCallback((id: number, status: Application["status"]) => {
+    setApplications((previous) =>
+      previous.map((app) => (app.id === id ? { ...app, status } : app))
+    );
+  }, []);
+
+  const deleteApplication = useCallback((id: number) => {
     if (window.confirm("Delete this application?")) {
       setApplications((previous) => previous.filter((app) => app.id !== id));
     }
-  };
+  }, []);
 
   return (
     <div className="app">
@@ -145,45 +151,12 @@ function App() {
               </thead>
               <tbody>
                 {applications.map((app) => (
-                 <tr key={app.id}>
-                    <td>
-                      <strong>{app.company}</strong>
-                      <span className="role">{app.role}</span>
-                    </td>
-                    <td>{app.date}</td>
-                    <td>
-                      <select
-                        className={`status status-${app.status.toLowerCase()}`}
-                        aria-label={`Status for ${app.role} at ${app.company}`}
-                        value={app.status}
-                        onChange={(event) =>
-                          setApplications((previous) =>
-                            previous.map((item) =>
-                              item.id === app.id
-                                ? {
-                                    ...item,
-                                    status: event.target.value as Application["status"],
-                                  }
-                                : item
-                            )
-                          )
-                        }
-                      >
-                        <option>Applied</option>
-                        <option>Interview</option>
-                        <option>Rejected</option>
-                        <option>Offer</option>
-                      </select>
-                      <button
-                        type="button"
-                        aria-label={`Delete ${app.role} at ${app.company}`}
-                        onClick={() => deleteApplication(app.id)}
-                        style={{ marginLeft: 12, cursor: "pointer" }}
-                      >
-                        Delete
-                      </button>
-                    </td>
-                  </tr>
+                  <ApplicationRow
+                    key={app.id}
+                    app={app}
+                    onStatusChange={updateStatus}
+                    onDelete={deleteApplication}
+                  />
                 ))}
                 {applications.length === 0 && (
                   <tr>
@@ -200,6 +173,49 @@ function App() {
     </div>
   );
 }
+
+const ApplicationRow = memo(function ApplicationRow({
+  app,
+  onStatusChange,
+  onDelete,
+}: {
+  app: Application;
+  onStatusChange: (id: number, status: Application["status"]) => void;
+  onDelete: (id: number) => void;
+}) {
+  return (
+    <tr>
+      <td>
+        <strong>{app.company}</strong>
+        <span className="role">{app.role}</span>
+      </td>
+      <td>{app.date}</td>
+      <td>
+        <select
+          className={`status status-${app.status.toLowerCase()}`}
+          aria-label={`Status for ${app.role} at ${app.company}`}
+          value={app.status}
+          onChange={(event) =>
+            onStatusChange(app.id, event.currentTarget.value as Application["status"])
+          }
+        >
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Rejected</option>
+          <option>Offer</option>
+        </select>
+        <button
+          type="button"
+          aria-label={`Delete ${app.role} at ${app.company}`}
+          onClick={() => onDelete(app.id)}
+          style={{ marginLeft: 12, cursor: "pointer" }}
+        >
+          Delete
+        </button>
+      </td>
+    </tr>
+  );
+});
 
 function StatCard({
   label,
