@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import AddApplication from "./AddApplication";
 
 type Application = {
   id: number;
@@ -93,29 +94,21 @@ function App() {
               Keep track of every opportunity and move forward with confidence.
             </p>
           </div>
-          <button
-            className="primary-button"
-            onClick={() => {
-              const company = window.prompt("Enter the company name:");
-              if (!company?.trim()) return;
-
-              const role = window.prompt("Enter the job title:");
-              if (!role?.trim()) return;
-
-              setApplications((previous) => [
-                {
-                  id: Date.now(),
-                  company: company.trim(),
-                  role: role.trim(),
+          <AddApplication
+            onAdd={(details) => {
+              setApplications((previous) => {
+                const maxId = previous.reduce((max, app) => Math.max(max, app.id), 0);
+                const application: Application = {
+                  ...details,
+                  id: maxId + 1,
                   status: "Applied",
-                  date: new Date().toISOString().slice(0, 10),
-                },
-                ...previous,
-              ]);
+                };
+                return [application, ...previous].sort((a, b) =>
+                  b.date.localeCompare(a.date)
+                );
+              });
             }}
-          >
-            + Add application
-          </button>
+          />
         </section>
 
         <section className="stats">

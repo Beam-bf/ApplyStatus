@@ -7,7 +7,7 @@ A job application tracker built with React, TypeScript, Vite and CSS. Add a comp
 ## Try the dashboard
 
 1. Start with the three sample applications. Each has a different status.
-2. Select **Add application** and enter a company and job title. The new entry starts as **Applied**.
+2. Select **Add application** and enter a company and job title. **Date applied** defaults to today in your local time zone. You can choose an earlier date. Select **Save application** to add it as **Applied**. The list shows the most recent application dates first.
 3. Switch the entry to **Interview**. The interview count increases and the awaiting-response count decreases.
 4. Select **Delete** to remove an entry after confirmation.
 
