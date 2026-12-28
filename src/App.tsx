@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import AddApplication from "./AddApplication";
+import useLocalDay from "./useLocalDay";
 
 type Application = {
   id: number;
@@ -38,9 +39,7 @@ function App() {
   const [applications, setApplications] =
     useState<Application[]>(initialApplications);
 
-  const [month] = useState(() =>
-    new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
-  );
+  const { today, month, refresh } = useLocalDay();
   const total = applications.length;
   const interviews = applications.filter(
     (app) => app.status === "Interview"
@@ -95,6 +94,8 @@ function App() {
             </p>
           </div>
           <AddApplication
+            today={today}
+            refreshToday={refresh}
             onAdd={(details) => {
               setApplications((previous) => {
                 const maxId = previous.reduce((max, app) => Math.max(max, app.id), 0);

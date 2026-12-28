@@ -1,17 +1,14 @@
 import { useRef } from "react";
 
-function localToday() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
 type ApplicationDetails = { company: string; role: string; date: string };
 
 export default function AddApplication({
+  today,
+  refreshToday,
   onAdd,
 }: {
+  today: string;
+  refreshToday: () => string;
   onAdd: (details: ApplicationDetails) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -20,8 +17,7 @@ export default function AddApplication({
   function openForm() {
     const date = dateInput.current;
     if (!date) return;
-    date.max = localToday();
-    date.value = date.max;
+    date.value = refreshToday();
     dialog.current?.showModal();
   }
 
@@ -67,7 +63,7 @@ export default function AddApplication({
             title="Enter a job title"
           />
           <label htmlFor="date">Date applied</label>
-          <input id="date" name="date" type="date" ref={dateInput} required />
+          <input id="date" name="date" type="date" max={today} ref={dateInput} required />
           <div className="modal-actions">
             <button
               type="button"
