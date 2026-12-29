@@ -1,12 +1,12 @@
 import { useState } from "react";
 import "./App.css";
+import AddApplication from "./AddApplication";
+import useLocalDay from "./useLocalDay";
+import type { ApplicationDetails } from "./applicationDetails";
 
-type Application = {
+type Application = ApplicationDetails & {
   id: number;
-  company: string;
-  role: string;
   status: "Applied" | "Interview" | "Rejected" | "Offer";
-  date: string;
 };
 
 const initialApplications: Application[] = [
@@ -37,9 +37,7 @@ function App() {
   const [applications, setApplications] =
     useState<Application[]>(initialApplications);
 
-  const [month] = useState(() =>
-    new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
-  );
+  const { today, month, refresh } = useLocalDay();
   const total = applications.length;
   const interviews = applications.filter(
     (app) => app.status === "Interview"
@@ -93,29 +91,24 @@ function App() {
               Keep track of every opportunity and move forward with confidence.
             </p>
           </div>
-          <button
-            className="primary-button"
-            onClick={() => {
-              const company = window.prompt("Enter the company name:");
-              if (!company?.trim()) return;
-
-              const role = window.prompt("Enter the job title:");
-              if (!role?.trim()) return;
-
-              setApplications((previous) => [
-                {
-                  id: Date.now(),
-                  company: company.trim(),
-                  role: role.trim(),
+          <AddApplication
+            applications={applications}
+            today={today}
+            refreshToday={refresh}
+            onAdd={(details) => {
+              setApplications((previous) => {
+                const maxId = previous.reduce((max, app) => Math.max(max, app.id), 0);
+                const application: Application = {
+                  ...details,
+                  id: maxId + 1,
                   status: "Applied",
-                  date: new Date().toISOString().slice(0, 10),
-                },
-                ...previous,
-              ]);
+                };
+                return [application, ...previous].sort((a, b) =>
+                  b.date.localeCompare(a.date)
+                );
+              });
             }}
-          >
-            + Add application
-          </button>
+          />
         </section>
 
         <section className="stats">

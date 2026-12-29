@@ -424,19 +424,15 @@ td strong {
 
 /* Add application modal */
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 20px;
+.application-modal::backdrop {
   background: rgb(18 22 39 / 55%);
   backdrop-filter: blur(4px);
 }
 
 .application-modal {
-  width: 100%;
+  color-scheme: light;
+  text-align: left;
+  width: calc(100% - 40px);
   max-width: 480px;
   max-height: 90vh;
   overflow-y: auto;
@@ -632,6 +628,10 @@ td strong {
 
   .application-modal {
     padding: 22px;
+  }
+
+  .application-modal input {
+    font-size: 16px;
   }
 
   .modal-actions {
