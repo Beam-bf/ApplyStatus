@@ -1,12 +1,13 @@
 import { useRef } from "react";
-
-type ApplicationDetails = { company: string; role: string; date: string };
+import { hasMatchingApplication, type ApplicationDetails } from "./applicationDetails";
 
 export default function AddApplication({
+  applications,
   today,
   refreshToday,
   onAdd,
 }: {
+  applications: readonly ApplicationDetails[];
   today: string;
   refreshToday: () => string;
   onAdd: (details: ApplicationDetails) => void;
@@ -39,11 +40,21 @@ export default function AddApplication({
           method="dialog"
           onSubmit={(event) => {
             const fields = new FormData(event.currentTarget);
-            onAdd({
+            const draft = {
               company: String(fields.get("company")).trim(),
               role: String(fields.get("role")).trim(),
               date: String(fields.get("date")),
-            });
+            };
+            if (
+              hasMatchingApplication(applications, draft) &&
+              !window.confirm(
+                "You already logged this company and job title for this date. Save another application?"
+              )
+            ) {
+              event.preventDefault();
+              return;
+            }
+            onAdd(draft);
           }}
         >
           <label htmlFor="company">Company</label>

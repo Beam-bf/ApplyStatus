@@ -2,13 +2,11 @@ import { useState } from "react";
 import "./App.css";
 import AddApplication from "./AddApplication";
 import useLocalDay from "./useLocalDay";
+import type { ApplicationDetails } from "./applicationDetails";
 
-type Application = {
+type Application = ApplicationDetails & {
   id: number;
-  company: string;
-  role: string;
   status: "Applied" | "Interview" | "Rejected" | "Offer";
-  date: string;
 };
 
 const initialApplications: Application[] = [
@@ -94,6 +92,7 @@ function App() {
             </p>
           </div>
           <AddApplication
+            applications={applications}
             today={today}
             refreshToday={refresh}
             onAdd={(details) => {

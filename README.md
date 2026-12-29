@@ -11,6 +11,8 @@ A job application tracker built with React, TypeScript, Vite and CSS. Add a comp
 3. Switch the entry to **Interview**. The interview count increases and the awaiting-response count decreases.
 4. Select **Delete** to remove an entry after confirmation.
 
+If the company, job title and date match an existing application, the form asks before saving another. It ignores capitalization and extra spaces. Cancel the confirmation to keep editing.
+
 This demo keeps changes in React state. Refreshing the page restores the sample data.
 
 ## Run locally
@@ -28,6 +30,7 @@ Open the local URL printed by Vite. The dashboard and status transitions are in 
 
 ```sh
 npm run lint -- src --deny-warnings
+node --test tests/applicationDetails.test.mjs
 npm run build
 npm run preview
 ```
