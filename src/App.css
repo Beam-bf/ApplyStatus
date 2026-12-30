@@ -310,6 +310,7 @@ button {
 }
 
 .table-wrapper {
+  container-type: inline-size;
   width: 100%;
   overflow-x: auto;
 }
@@ -348,6 +349,11 @@ tbody tr:hover {
   background: #fbfbff;
 }
 
+td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 td strong {
   display: block;
   color: #292e40;
@@ -371,6 +377,11 @@ td strong {
   font-size: 10px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.status:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
 }
 
 .status-applied {
@@ -401,23 +412,23 @@ td strong {
 
 /* Delete button */
 
-.delete-button {
+td button {
   padding: 7px 12px;
   border: 1px solid #f2d5d8;
   border-radius: 7px;
   background: #fff5f5;
-  color: #c64d55;
+  color: #ac343f;
   font-size: 11px;
   font-weight: 600;
   transition: background 0.2s, border-color 0.2s;
 }
 
-.delete-button:hover {
+td button:hover {
   background: #ffe5e7;
   border-color: #eab8bd;
 }
 
-.delete-button:focus-visible {
+td button:focus-visible {
   outline: 2px solid #c64d55;
   outline-offset: 3px;
 }
@@ -640,6 +651,35 @@ td strong {
 
   .modal-actions button {
     width: 100%;
+  }
+}
+
+/* The sidebar also narrows the table just above the mobile breakpoint. */
+@container (max-width: 520px) {
+  th,
+  td {
+    padding: 12px 6px;
+  }
+
+  th {
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 12px;
+    line-height: 1.5;
+  }
+
+  .status {
+    display: block;
+    margin-bottom: 8px;
+    min-height: 36px;
+  }
+
+  td button {
+    min-height: 36px;
   }
 }
 
