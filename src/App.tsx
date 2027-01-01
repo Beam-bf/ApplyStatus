@@ -41,15 +41,15 @@ function App() {
     new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
   );
   const total = applications.length;
-  const interviews = applications.filter(
-    (app) => app.status === "Interview"
-  ).length;
-  const offers = applications.filter(
-    (app) => app.status === "Offer"
-  ).length;
-  const pending = applications.filter(
-    (app) => app.status === "Applied"
-  ).length;
+  let interviews = 0;
+  let offers = 0;
+  let pending = 0;
+
+  for (const { status } of applications) {
+    if (status === "Interview") interviews++;
+    else if (status === "Offer") offers++;
+    else if (status === "Applied") pending++;
+  }
 
   const updateStatus = useCallback((id: number, status: Application["status"]) => {
     setApplications((previous) =>
