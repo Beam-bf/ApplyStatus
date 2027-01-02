@@ -33,7 +33,11 @@ const initialApplications: Application[] = [
   },
 ];
 
-function App() {
+function App({
+  onDownloadCsv,
+}: {
+  onDownloadCsv: (applications: readonly Application[]) => void;
+}) {
   const [applications, setApplications] =
     useState<Application[]>(initialApplications);
 
@@ -131,7 +135,16 @@ function App() {
               <h2>Recent applications</h2>
               <p>Your latest career opportunities at a glance.</p>
             </div>
-            <span className="count">{total} applications</span>
+            <div className="application-tools">
+              <span className="count">{total} applications</span>
+              <button
+                type="button"
+                disabled={total === 0}
+                onClick={() => onDownloadCsv(applications)}
+              >
+                Download CSV
+              </button>
+            </div>
           </div>
 
           <div className="table-wrapper">
