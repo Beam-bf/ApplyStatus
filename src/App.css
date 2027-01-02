@@ -279,6 +279,7 @@ button {
 
 .section-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -297,6 +298,38 @@ button {
   margin: 7px 0 0;
   color: var(--muted);
   font-size: 12px;
+}
+
+.application-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.application-tools button {
+  padding: 8px 12px;
+  border: 1px solid #ccc7fa;
+  border-radius: 8px;
+  background: white;
+  color: #5142bd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.application-tools button:enabled:hover {
+  background: #f5f4ff;
+}
+
+.application-tools button:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.application-tools button:disabled {
+  color: #767c8d;
+  border-color: var(--border);
+  cursor: not-allowed;
 }
 
 .count {
